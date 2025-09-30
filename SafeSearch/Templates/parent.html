@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SafeSearch - Parent Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <h1>SafeSearch - Parent Dashboard</h1>
+  <h2>Alerts:</h2>
+  <ul>
+    {% for alert in alerts %}
+      <li style="color: {{ colors[alert.level] }}">
+        {{ alert.time }} - "{{ alert.term }}" detected! ({{ alert.level | capitalize }} risk)
+        <br>
+        Resource: <a href="{{ resources[alert.level] }}" target="_blank">Click here for help</a>
+      </li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
